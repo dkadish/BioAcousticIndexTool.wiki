@@ -6,14 +6,16 @@
 - [x] Teensy blink test
 
 ## Peripherals
+- [x] Buzzer
+  * Working, very quiet, unlikely to be very useful. Does not work with Teensy Audio Library. 
+- [x] BQ27441 (fuel gauge)
+  * Working, seems to be registering battery charge. Current and power measurements may reflect charging and not usage. Need to check.
 - [ ] LoRa E5
-- [ ] Speaker
 - [ ] SGTL5000 (Audio CODEC)
-- [ ] BQ27441 (fuel gauge)
-- [ ] BQ24074 (analog testing w/ solar panel)
 - [ ] SD
 - [ ] QWIIC Power
 - [ ] RTC
+- [ ] BQ24074 (analog testing w/ solar panel)
 
 ## Sensors
 - [ ] BME680 (temperature/humidity/pressure/gas)

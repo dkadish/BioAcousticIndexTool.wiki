@@ -14,6 +14,8 @@
 - [ ] SGTL5000 (Audio CODEC)
 - [ ] SD
 - [ ] QWIIC Power
+  * Qwiic working for screen. **RED FLAG** pins on qwiic connectors are reversed.
+  - [ ] Add a passthrough qwiic connection ?
 - [ ] RTC
 - [ ] BQ24074 (analog testing w/ solar panel)
 

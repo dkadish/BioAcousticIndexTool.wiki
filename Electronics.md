@@ -12,9 +12,11 @@
   * Working, seems to be registering battery charge. Current and power measurements may reflect charging and not usage. Need to check.
 - [ ] LoRa E5
 - [ ] SGTL5000 (Audio CODEC)
-- [ ] SD
+- [x] SD
+  * Working in basic test with `SdFat` (Teensy library)
 - [ ] QWIIC Power
   * Qwiic working for screen. **RED FLAG** pins on qwiic connectors are reversed.
+  * Details in the [[Power]] page
   - [ ] Add a passthrough qwiic connection ?
 - [ ] RTC
 - [ ] BQ24074 (analog testing w/ solar panel)

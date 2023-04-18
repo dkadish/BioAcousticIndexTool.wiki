@@ -12,6 +12,7 @@
   * Working, seems to be registering battery charge. Current and power measurements may reflect charging and not usage. Need to check.
 - [ ] LoRa E5
 - [ ] SGTL5000 (Audio CODEC)
+  * **NOT WORKING** Missing connections on pins 21, 23-26 for I2S, which is a core functionality.
 - [x] SD
   * Working in basic test with `SdFat` (Teensy library)
 - [ ] QWIIC Power

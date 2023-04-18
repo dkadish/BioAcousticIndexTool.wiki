@@ -23,7 +23,8 @@
 - [ ] BQ24074 (analog testing w/ solar panel)
 
 ## Sensors
-- [ ] BME680 (temperature/humidity/pressure/gas)
-- [ ] TSL25911 (light)
+- [x] BME680 (temperature/humidity/pressure/gas)
+  * I2C address has to be set at 0x76 (instead of the default 0x77)
+- [x] TSL25911 (light)
 - [ ] SPH0645 (mic)
 - [ ] ICS43432 (mic)

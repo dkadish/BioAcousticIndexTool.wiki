@@ -16,6 +16,7 @@
   * Working in basic test with `SdFat` (Teensy library)
 - [ ] QWIIC Power
   * Qwiic working for screen. **RED FLAG** pins on qwiic connectors are reversed.
+  * Power cycling DOES NOT work for the OLED display (doesn't start again), but does work for the temperature sensor TMP117
   * Details in the [[Power]] page
   - [ ] Add a passthrough qwiic connection ?
 - [ ] RTC

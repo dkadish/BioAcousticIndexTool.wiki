@@ -1,5 +1,7 @@
 # Testing
 
+[[Manufacturer Test Plan]]
+
 ## Power On Testing
 - [x] Check Voltages
 - [x] ESP32 blink test

@@ -31,3 +31,14 @@
 - [x] TSL25911 (light)
 - [ ] SPH0645 (mic)
 - [ ] ICS43432 (mic)
+
+## Power
+
+System draws ~125 mA on basic operation mode. This includes:
+* Teensy
+* OLED Display
+* Fuel Gauge
+* No sensors/microphones
+* No SD
+
+During that, when in full sun, the large (3.4W) solar panel was charging the battery with a current up to 450 mA (which means 575 mA when accounting for the system draw). The 6600 mAH battery went from about 65% to 90% in a few hours under that.

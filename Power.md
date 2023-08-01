@@ -8,6 +8,15 @@ F0
 : Full Power, minimal processing
 
 # Power Testing
+
+| Device | Current (mA) | Power (mW) | Method         |
+| ------ | ------------ | ---------- | -------------- |
+| SD     | 20           | 80         | Regulator off  |
+| WIO-E5 | 9            | 36         | Low Power Mode |
+
+| Total  | 29           | 116        |                |
+| ------ | ------------ | ---------- | -------------- |
+
 ## SD Card
 
 The SD Card power consumption was tested by turning the SD Card regulator on and off and measuring the difference in current and power using the built-in fuel gauge.
@@ -24,3 +33,21 @@ In SDIO mode using the SDFat library, the SD Card was initialise using `sd.begin
 | En   | -146         | -584       |
 
 It seems like there's a 20 mA (80 mW) difference in draw with the SD card enabled over a measured span of 20 s. So it might be worth keeping the independent regulator.
+
+## WIO-E5
+
+The WIO-E5 power consumption was tested by switching the chip to low power mode using the AT+LOWPOWER command.
+The command and mode was verified by echoing the command and response via Serial to a laptop before disconnecting the laptop to log power consumption.
+
+| Mode | Current (mA) | Power (mW) |
+| ---- | ------------ | ---------- |
+| Dis  | -115         | -462       |
+| En   | -124         | -498       |
+| Dis  | -115         | -461       |
+| En   | -124         | -497       |
+| Dis  | -115         | -461       |
+| En   | -124         | -497       |
+
+A difference of 9 mA (36 mW) was measured over a span of 20 s. It's unclear if an additional regulator would further reduce this.
+
+I have not tested auto low power mode or the impact of turning the serial connection off (which is recommended). There seems to be a `Serial.end()` function, which should do the trick.

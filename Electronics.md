@@ -9,7 +9,8 @@
 
 ## Peripherals
 - [x] Buzzer
-  * Working, very quiet, unlikely to be very useful. Does not work with Teensy Audio Library. 
+  * Working, very quiet, unlikely to be very useful. Does not work with Teensy Audio Library.
+  * Test file 8.buzzer_self_test: Teensy audio library ToneDetect finds tones at low detection levels in the lower (200-400Hz) frequency range. Possibly useful for something, but sound level is still very low.
 - [x] BQ27441 (fuel gauge)
   * Working, seems to be registering battery charge. Current and power measurements may reflect charging and not usage. Need to check.
 - [ ] LoRa E5

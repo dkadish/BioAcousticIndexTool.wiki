@@ -51,3 +51,15 @@ The command and mode was verified by echoing the command and response via Serial
 A difference of 9 mA (36 mW) was measured over a span of 20 s. It's unclear if an additional regulator would further reduce this.
 
 I have not tested auto low power mode or the impact of turning the serial connection off (which is recommended). There seems to be a `Serial.end()` function, which should do the trick.
+
+# Teensy Sleep Modes
+
+NB: Snooze v6.3.9 does not work on Teensy MM. It will not program properly. It requires modifications listed in https://github.com/duff2013/Snooze/issues/114. I have forked the library and applied these and overridden the Teensy library version and it seems to work (at least partially).
+
+Teensy sleep modes are tested with 5V USB power though the USB Power monitor (battery not attached).
+
+| Mode  | Voltage (V) | Current (mA) | Power (mW) |
+| ----- | ------------| ------------ | ---------- |
+| On    | 5.07        | 112          | 570        |
+| Sleep | 5.10        | 27           | 140        | 
+| Sleep | 5.10        | 17           | 86         | 

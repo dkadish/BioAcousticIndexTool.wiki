@@ -58,8 +58,11 @@ NB: Snooze v6.3.9 does not work on Teensy MM. It will not program properly. It r
 
 Teensy sleep modes are tested with 5V USB power though the USB Power monitor (battery not attached).
 
-| Mode  | Voltage (V) | Current (mA) | Power (mW) |
-| ----- | ------------| ------------ | ---------- |
-| On    | 5.07        | 112          | 570        |
-| Sleep | 5.10        | 27           | 140        | 
-| Sleep | 5.10        | 17           | 86         | 
+| Mode       | Voltage (V) | Current (mA) | Power (mW) |
+| -----      | ------------| ------------ | ---------- |
+| On         | 5.07        | 112          | 570        |
+| Sleep.     | 5.10        | 27           | 140        | 
+| Deep Sleep | 5.10        | 17           | 86         | 
+| Hibernate  | 5.10        | 16           | 83         |
+
+In theory, this seems like the Teensy could run for 11 days on low power.

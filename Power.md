@@ -1,3 +1,17 @@
+# Power Rails
+
+VIN
+> The voltage at the battery terminal
+
+V+
+> The regulated output power (VBATT - 4.4V) of the BQ24074 battery charger. 
+
+VBUS
+> *4.35 V - 10.5 V*
+
+VBATT
+> The measured voltage of the battery?
+
 # Configuration
 
 | Teensy | OLED | mA  | mW  |

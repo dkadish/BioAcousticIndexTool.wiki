@@ -1,16 +1,67 @@
 # Power Rails
 
 VIN
-> The voltage at the battery terminal
+> The voltage at the battery terminal (if switch is connected). Equal to V_BATT_IN.
 
 V+
 > The regulated output power (VBATT - 4.4V) of the BQ24074 battery charger. 
 
 VBUS
-> *4.35 V - 10.5 V*
+> *4.35 V - 10.5 V* From solar panel. *OPTIONALLY* Connected to V_USB_IN via the switch
 
 VBATT
 > The measured voltage of the battery?
+
+3.3V
+>
+
+3.3V_SW
+>
+
+3V_CODEC
+>
+
+3V_QWIIC
+> 
+
+3V_QWIIC2
+>
+
+3V_QWIIC_OUT
+>
+
+3V_QWIIC_OUT1
+>
+
+3V_QWIIC_OUT2
+>
+
+3V_SD
+>
+
+3V_SD_OUT
+> 
+
+3V3_ICS
+>
+
+3v3_SPH
+>
+
+RTC_3V
+>
+
+V_BATT
+>
+
+V_BATT_IN
+> Positive battery terminal
+
+V_USB_IN
+>
+
+V+
+>
 
 # Configuration
 

@@ -16,37 +16,25 @@ VBATT
 >
 
 3.3V_SW
->
+> The 3.3V supply on the sensor board
 
 3V_CODEC
->
+> The 3.3V supply to the codec chip (from U11)
 
 3V_QWIIC
-> 
+> The 3.3V supply to the first QWIIC connector
 
 3V_QWIIC2
->
-
-3V_QWIIC_OUT
->
-
-3V_QWIIC_OUT1
->
-
-3V_QWIIC_OUT2
->
+> The 3.3V supply to the second QWIIC connector
 
 3V_SD
->
-
-3V_SD_OUT
-> 
+> The 3.3V supply to the SD card
 
 3V3_ICS
->
+> The 3.3V supply to the ICS mic
 
 3v3_SPH
->
+> The 3.3V supply to the SPH mic 
 
 RTC_3V
 >
@@ -62,6 +50,9 @@ V_USB_IN
 
 V+
 >
+
+USB_VIN
+> MicroMod input
 
 # Configuration
 

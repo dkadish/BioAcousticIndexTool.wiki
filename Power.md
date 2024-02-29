@@ -3,17 +3,17 @@
 VIN
 > The voltage at the battery terminal (if switch is connected). Equal to V_BATT_IN.
 
+V_BATT
+> The measured voltage of the battery?
+
 V+
 > The regulated output power (VBATT - 4.4V) of the BQ24074 battery charger. 
 
 VBUS
 > *4.35 V - 10.5 V* From solar panel. *OPTIONALLY* Connected to V_USB_IN via the switch
 
-VBATT
-> The measured voltage of the battery?
-
 3.3V
->
+> The main, regulated 3.3V supply, coming from U8 (the main regulator)
 
 3.3V_SW
 > The 3.3V supply on the sensor board
@@ -37,19 +37,16 @@ VBATT
 > The 3.3V supply to the SPH mic 
 
 RTC_3V
->
+> Coin cell
 
-V_BATT
->
+USB_VIN
+> Voltage source supplying the Teensy USB_VIN pin. 3.3V from the regulator by default. Can be switched to V+ or V_USB via jumpers.
 
 V_BATT_IN
 > Positive battery terminal
 
 V_USB_IN
->
-
-V+
->
+> USB supply voltage after fuse and diode
 
 USB_VIN
 > MicroMod input

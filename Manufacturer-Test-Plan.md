@@ -18,7 +18,15 @@
 |   | V_USB      | +5V |
 |   | V+         | +4.4V |
 |   | 3.3V       | +3.3V |
-|   |         | |
+|   | 3V_QWIIC   | +3.3V |
+|   | 3V_QWIIC2  | +3.3V |
+|   | 3V_CODEC   | +3.3V |
+|   | 3V_SD      | +3.3V |
+| → QWIIC_EN - GND   | 3V_QWIIC      | 0V |
+| → QWIIC2_EN - GND  | 3V_QWIIC2     | 0V |
+| → CODEC_EN - GND   | 3V_CODEC     | 0V |
+| → SD_EN - GND      | 3V_SD     | 0V |
+
 
 # Test Points
 * GND

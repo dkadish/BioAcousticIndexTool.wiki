@@ -32,3 +32,17 @@
 * GND
 * VBUS
 * V_USB
+* 3.3V
+* 3V_QWIIC
+* 3V_QWIIC2
+* 3V_CODEC
+* 3V_SD
+* QWIIC_EN
+* QWIIC2_EN
+* CODEC_EN
+* SD_EN
+* 
+* 
+* 
+
+

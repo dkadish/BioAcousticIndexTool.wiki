@@ -3,4 +3,24 @@
   - [ ] RTC Battery Voltage
   - [ ] RTC_3V Voltage
 * Test Battery Voltage
-* Test RTC_3V Voltage 
+* Test RTC_3V Voltage
+
+# Test Suite
+
+| Condition(s)   | Net(s) | Expected Result |
+| ----------- | ----------- | ----|
+| *Short Testing* |
+| | VBUS - GND | no short |
+| *Power Rail Testing* |
+| USB-C power connected; J12 in USB OFF position | VBUS      | 0V |
+|  | V_USB     | +5V |
+| USB-C power connected; J12 in USB ON position  | VBUS      | +5V |
+|   | V_USB      | +5V |
+|   | V+         | +4.4V |
+|   | 3.3V       | +3.3V |
+|   |         | |
+
+# Test Points
+* GND
+* VBUS
+* V_USB

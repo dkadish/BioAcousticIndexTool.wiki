@@ -62,6 +62,13 @@
 | \|→ QWIIC2_EN - GND  | 3V_QWIIC2     | 0V |
 | \|→ CODEC_EN - GND   | 3V_CODEC     | 0V |
 | \|→ SD_EN - GND      | 3V_SD     | 0V |
+| **Functional Testing** |
+| USB-C power connected; J12 in USB ON position  | 3.3V      | +3.3V |
+| \|  | V+         | +5V |
+| *then* short 3.3V to !SLEEP for >4 ms and then remove short | 3.3V | 0V |
+| \|  | V+         | +5V |
+| *after ~295s (4m,55s)* | 3.3V | +3.3V |
+| \|  | V+         | +5V |
 
 # Test Points
 * GND

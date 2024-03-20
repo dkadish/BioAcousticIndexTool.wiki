@@ -94,6 +94,27 @@
 | \|  | 3V_EN         | +3.3V |
 | \|  | V+         | +5V |
 
+## I2C Tests
 
+### Main Board
+Connect an Arduino-compatible board to J??. 
+Upload the `` sketch.
 
+*Pullup resistors are not necessary for this test as the main board contains pullup resistors*
 
+#### Expected Result
+
+### Sensors Board
+Connect an Arduino-compatible board to J?? with pullup resistors (2.2 kOhm) on the SDA and SCL lines (`SDA --- 2.2k --- 3.3v` and `SCL --- 2.2k --- 3.3v`).
+Upload the `` sketch.
+
+#### Expected Result
+Attached computer should receive roughly the following messages over Serial connection from the microcontroller
+```
+[TIMESTAMP] -> TSL2591: SUCCESS
+[TIMESTAMP] -> TSL2591, Driver Ver: 1, Unique ID: 2591, Max Value: 88000.00 lux, Min Value: 0.00 lux, Resolution: 0.00 lux
+[TIMESTAMP] -> BME680: SUCCESS
+[TIMESTAMP] -> Temp: ##.## *C, pressure: ####.## hPa, humidity: ##.## %, gas resistance: #.## kOhms
+```
+
+If either connection fails, the message will read "[SENSOR NAME]: FAIL".

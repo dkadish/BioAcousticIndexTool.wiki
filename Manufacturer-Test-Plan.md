@@ -5,6 +5,27 @@
 * Test Battery Voltage
 * Test RTC_3V Voltage
 
+# Test Points Listing
+1. *N/A* (3.3V_SW)
+1. *N/A*
+1. *N/A* (GND2)
+1. GND
+1. VBUS
+1. V_USB
+1. 3.3V
+1. 3V_QWIIC
+1. 3V_QWIIC2
+1. 3V_CODEC
+1. 3V_SD
+1. QWIIC_EN
+1. QWIIC2_EN
+1. CODEC_EN
+1. SD_EN
+1. !SLEEP
+1. *N/A*
+1. 3V_EN
+1. *N/A*
+
 # Test Suite
 
 | Condition(s)   | Net(s) | Expected Result |
@@ -24,7 +45,7 @@
 |  \| | 3V_QWIIC2  | +3.3V |
 |  \| | 3V_CODEC   | +3.3V |
 |  \| | 3V_SD      | +3.3V |
-| \| → QWIIC_EN - GND   | 3V_QWIIC      | 0V |
+| \|→ QWIIC_EN - GND   | 3V_QWIIC      | 0V |
 | \|→ QWIIC2_EN - GND  | 3V_QWIIC2     | 0V |
 | \|→ CODEC_EN - GND   | 3V_CODEC     | 0V |
 | \|→ SD_EN - GND      | 3V_SD     | 0V |
@@ -73,20 +94,6 @@
 | \|  | 3V_EN         | +3.3V |
 | \|  | V+         | +5V |
 
-# Test Points
-* GND
-* VBUS
-* V_USB
-* 3.3V
-* 3V_QWIIC
-* 3V_QWIIC2
-* 3V_CODEC
-* 3V_SD
-* QWIIC_EN
-* QWIIC2_EN
-* CODEC_EN
-* SD_EN
-* !SLEEP
-* 3V_EN
+
 
 

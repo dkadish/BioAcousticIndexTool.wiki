@@ -28,6 +28,10 @@
 
 # Test Suite
 
+Test the power conditions listed in the table below. \| indicates that the same condition as the previous line should be used. \|→ indicates the condition from the originating line *PLUS* the condition after the → should be used. Subsequent lines with \|→ use only the originating condition plus the condition on the line in question.
+
+The nets to be used are mapped to their test points in the previous section.
+
 | Condition(s)   | Net(s) | Expected Result |
 | ----------- | ----------- | ----|
 | **Short Testing** |
@@ -106,7 +110,121 @@ Upload the `` sketch.
 
 ### Sensors Board
 Connect an Arduino-compatible board to J?? with pullup resistors (2.2 kOhm) on the SDA and SCL lines (`SDA --- 2.2k --- 3.3v` and `SCL --- 2.2k --- 3.3v`).
-Upload the `` sketch.
+Upload the following code.
+
+```c++
+/************************************************************************
+* Test routine for I2C sensors on BAIT v2.1
+* 
+* This code tests the I2C operation of the following sensors:
+* - TSL25911FN
+* - BME680
+*
+* A separate test is written for the peripherals on the main module:
+* - BQ27441 Battery Fuel Gauge
+* - SGTL5000 Audio Codec
+* - RV-3028-C7 RTC
+*/
+
+/************************** LIGHT (TSL25911FN) **************************/
+// Light Initialisation
+#include <Wire.h>
+#include <Adafruit_Sensor.h>
+#include "Adafruit_TSL2591.h"
+
+Adafruit_TSL2591 tsl = Adafruit_TSL2591(2591);  // pass in a number for the sensor identifier (for your use later)
+
+// TSL Setup
+bool setupTSL(void) {
+  if (tsl.begin()) {
+    Serial.println("TSL2591: SUCCESS");
+    return true;
+  }
+
+  Serial.println("TSL2591: FAIL");
+  return false;
+}
+
+// TSL Functions
+void printTSLDetails() {
+  sensor_t sensor;
+  tsl.getSensor(&sensor);
+  String tslPrint = sensor.name;
+  tslPrint += ", Driver Ver: ";
+  tslPrint += sensor.version;
+  tslPrint += ", Unique ID: ";
+  tslPrint += sensor.sensor_id;
+  tslPrint += ", Max Value: ";
+  tslPrint += sensor.max_value;
+  tslPrint += " lux, Min Value: ";
+  tslPrint += sensor.min_value;
+  tslPrint += " lux, Resolution: ";
+  tslPrint += sensor.resolution;
+  tslPrint += " lux";
+  
+  Serial.println(tslPrint);
+  
+  delay(500);
+}
+
+/************************** Environment (BME680) **************************/
+#include "Adafruit_BME680.h"
+Adafruit_BME680 bme;  // I2C
+
+bool setupBME() {
+  if (!bme.begin(0x76)) {
+    Serial.println("BME680: FAIL");
+    return false;
+  } else {
+    Serial.println("BME680: SUCCESS");
+    return true;
+  }
+}
+
+// BME Functions
+void printBMEDetails() {
+  while(!bme.performReading()){
+    delay(1);
+  }
+
+  String bmePrint = "Temp: ";
+  bmePrint += bme.temperature;
+  bmePrint += " *C, pressure: ";
+  bmePrint += bme.pressure/100.0;
+  bmePrint += " hPa, humidity: ";
+  bmePrint += bme.humidity;
+  bmePrint += " %, gas resistance: ";
+  bmePrint += bme.gas_resistance / 1000.0;
+  bmePrint += " kOhms";
+  
+  Serial.println(bmePrint);
+  
+  delay(500);
+}
+
+/************************** MAIN SETUP AND LOOP **************************/
+void setup() {
+  // Serial Connection
+  while (!Serial) {
+    Serial.begin(115200);
+  }
+
+  // TSL Light Sensor
+  if (setupTSL()) {
+    printTSLDetails();
+  }
+
+  // BME680
+  if(setupBME()){
+    printBMEDetails();
+  }
+}
+
+void loop() {
+  // Nothing here
+}
+
+```
 
 #### Expected Result
 Attached computer should receive roughly the following messages over Serial connection from the microcontroller

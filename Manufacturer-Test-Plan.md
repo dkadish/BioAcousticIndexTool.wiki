@@ -97,19 +97,141 @@ The nets to be used are mapped to their test points in the previous section.
 | *after ~295s (4m,55s)* | 3.3V | +3.3V |
 | \|  | 3V_EN         | +3.3V |
 | \|  | V+         | +5V |
+| **I2C Testing** |
+| Main Board (see below for procedure) |
+| Sensor Board (see below for procedure) |
 
 ## I2C Tests
 
 ### Main Board
-Connect an Arduino-compatible board to J??. 
-Upload the `` sketch.
+Connect an Arduino-compatible board to J5 using the Qwiic connector standard wiring (https://www.sparkfun.com/qwiic). Plug a ~1000 mAh LiPo battery into J6 taking care to connect the correct terminals.
+Upload the following code.
+
+*The BQ27441 will not work without a battery connected*
 
 *Pullup resistors are not necessary for this test as the main board contains pullup resistors*
 
+```c++
+/******************************************************
+* Test routine for I2C peripherals on BAIT v2.1
+* 
+* This code tests the I2C operation of the following peripherals:
+* - BQ27441 Battery Fuel Gauge
+* - SGTL5000 Audio Codec [x] NOT TESTED
+* - RV-3028-C7 RTC
+*
+* A separate test is written for the peripherals on the sensor module:
+* - TSL25911FN
+* - BME680
+*/
+
+/************************** BATTERY FUEL GAUGE **************************/
+// Battery Fuel Gauge Initialisation
+#include <SparkFunBQ27441.h>
+
+// Set BATTERY_CAPACITY to the design capacity of your battery.
+const unsigned int BATTERY_CAPACITY = 1500;  // e.g. 850mAh battery
+
+// Battery Fuel Gauge Setup
+bool setupBQ27441(void) {
+  // Use lipo.begin() to initialize the BQ27441-G1A and confirm that it's
+  // connected and communicating.
+  if (!lipo.begin())  // begin() will return true if communication is successful
+  {
+    // If communication fails, print an error message and loop forever.
+    Serial.println("BQ27441: FAIL - Ensure battery is plugged in.");
+
+    return false;
+  }
+  Serial.println("BQ27441: SUCCESS");
+
+  // Uset lipo.setCapacity(BATTERY_CAPACITY) to set the design capacity
+  // of your battery.
+  lipo.setCapacity(BATTERY_CAPACITY);
+
+  return true;
+}
+
+// Battery Fuel Gauge Helper Functions
+void printBatteryStats() {
+  // Read battery stats from the BQ27441-G1A
+  unsigned int soc = lipo.soc();                    // Read state-of-charge (%)
+  unsigned int volts = lipo.voltage();              // Read battery voltage (mV)
+  int current = lipo.current(AVG);                  // Read average current (mA)
+  unsigned int fullCapacity = lipo.capacity(FULL);  // Read full capacity (mAh)
+  unsigned int capacity = lipo.capacity(REMAIN);    // Read remaining capacity (mAh)
+  int power = lipo.power();                         // Read average power draw (mW)
+  int health = lipo.soh();                          // Read state-of-health (%)
+
+  // Now print out those values:
+  String toPrint = "BQ27441: ";
+  toPrint += String(soc) + "BQ27441: % | ";
+  toPrint += String(volts) + " mV | ";
+  toPrint += String(current) + " mA | ";
+  toPrint += String(capacity) + " / ";
+  toPrint += String(fullCapacity) + " mAh | ";
+  toPrint += String(power) + " mW | ";
+  toPrint += String(health) + "%";
+
+  Serial.println(toPrint);
+}
+
+/************************** AUDIO CODEC **************************/
+// Not included in testing
+
+/************************** RTC **************************/
+#include <RV-3028-C7.h>
+
+RV3028 rtc;
+
+bool setupRTC(){
+  Wire.begin();
+  delay(5);
+  if (rtc.begin() == false) {
+    Serial.println("RTC: FAIL");
+    return false;
+  }
+  else{
+    Serial.println("RTC: SUCCESS");
+    return true;
+  }
+}
+
+/************************** MAIN SETUP AND LOOP **************************/
+void setup() {
+  // Serial Connection
+  while (!Serial) {
+    Serial.begin(115200);
+  }
+
+  // Battery Fuel Gauge
+  if (setupBQ27441()) {
+    printBatteryStats();
+  }
+  
+  // RTC
+  setupRTC();
+
+}
+
+void loop() {
+  // Nothing here
+}
+
+```
+
 #### Expected Result
+Attached computer should receive roughly the following messages over Serial connection from the microcontroller
+```
+[TIMESTAMP] -> BQ27441: SUCCESS
+[TIMESTAMP] -> BQ27441: [SOME CONFIGURATION DATA]
+[TIMESTAMP] -> RTC: SUCCESS
+```
+
+If either connection fails, the message will read "[SENSOR NAME]: FAIL".
 
 ### Sensors Board
-Connect an Arduino-compatible board to J?? with pullup resistors (2.2 kOhm) on the SDA and SCL lines (`SDA --- 2.2k --- 3.3v` and `SCL --- 2.2k --- 3.3v`).
+Connect an Arduino-compatible board to J10 using the Qwiic connector standard wiring (https://www.sparkfun.com/qwiic) with pullup resistors (2.2 kOhm) on the SDA and SCL lines (`SDA --- 2.2k --- 3.3v` and `SCL --- 2.2k --- 3.3v`).
 Upload the following code.
 
 ```c++

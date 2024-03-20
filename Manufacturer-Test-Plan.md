@@ -1,10 +1,3 @@
-# RTC Battery
-* Add test pads for:
-  - [ ] RTC Battery Voltage
-  - [ ] RTC_3V Voltage
-* Test Battery Voltage
-* Test RTC_3V Voltage
-
 # Test Points Listing
 1. *N/A* (3.3V_SW)
 1. *N/A*

@@ -351,3 +351,14 @@ Attached computer should receive roughly the following messages over Serial conn
 ```
 
 If either connection fails, the message will read "[SENSOR NAME]: FAIL".
+
+# Test Results
+
+## May 7
+> From our testing, the voltage of  V_USB and VBUS is 4.36V when the USB-C power connected, J12 in USB ON position. Additionally, the V+, 3.3V, USB_VIN, 3V_QWIIC, 3V_QWIIC2, 3V_CODEC, 3V_SD all performed as 0V.
+>>
+>> The voltage on V_USB and V_BUS being 4.36V is very strange. V_USB should be the USB voltage (minus perhaps a small drop over F1). Can you check the voltage of the USB source (unplugged) and the power draw over USB (plugged in) under this condition?
+>>
+>> I think the V+ being at 0V (and thus the rest of the 3.3V lines being at 0V makes sense because Vin (Min) for the bq24074 is 4.35V (https://www.ti.com/product/BQ24074), so the V_BUS voltage is hitting the minimum operating condition of the charging IC.
+>> 
+>> So, the thing that is strange is the V_USB and V_BUS values (which should be the same as they are connected during J12 USB ON). Do you have any idea as to why they would be so low?

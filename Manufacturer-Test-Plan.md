@@ -36,7 +36,7 @@ The nets to be used are mapped to their test points in the previous section.
 | USB-C power connected; J12 in USB ON position  | VBUS      | +5V |
 | \|  | V_USB      | +5V |
 | \|  | V+         | +4.4V |
-| \|  | 3.3V       | +3.3V |
+| \|  | 3.3V       | +3.3V :x: |
 | \|  | USB_VIN    | +3.3V |
 | \|  | 3V_QWIIC   | +3.3V |
 |  \| | 3V_QWIIC2  | +3.3V |

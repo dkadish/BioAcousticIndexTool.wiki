@@ -380,7 +380,7 @@ The issue arises from the BOM document. Many resistors are listed (in the Device
 
 TODO: Double check this and all other resistor values.
 
-
+*BUT THIS IS NOT WHAT IT SAYS IN THE BOM. CHECK THIS WITH SEEED. AND DOUBLE CHECK THE OTHER ONES...*
 
 
 

@@ -119,3 +119,33 @@ Teensy sleep modes are tested with 5V USB power though the USB Power monitor (ba
 | Hibernate  | 5.10        | 16           | 83         |
 
 In theory, this seems like the Teensy could run for 11 days on low power.
+
+# LTC2956 Timing and resistors
+The main feature we want is for the timer to be able to turn off for about 5 minutes at a time.
+
+$r_{period} = 400 \times t_{period}/N_{range} [k\ohm/s]$ for $r_{common} = 100k$
+
+| R          | Ohms        | State        |            |
+| -----      | ------------| ------------ | ---------- |
+| Long       | 5.07        | Power Up     | 570        |
+| Range      | 5.10        | Delay        | 140        | 
+| Period     | 5.10        | Period       | 86         | 
+| Common     | 100k        | Sleep        | 83         |
+
+
+## Setting $R_period$
+
+| RECOMMENDED tPERIOD | NRANGE | RRANGE* [kΩ]| 
+| -----               | ------ | ------      |
+| 0.25s to 0.8s | 1 | 9.76| 
+| 0.4s to 3.2s | 4 | 17.4| 
+| 1.6s to 12.8s | 16 | 26.1| 
+| 6.4s to 51.2s | 64 | 35.7| 
+| 25.6s to 3.4min | 256 | 47.5| 
+| 102s to 14min | 1,024 | 61.9| 
+| 6.8min to 55min | 4,096 | 78.7| 
+| 27min to 3.6hr | 16,384 | 100| 
+| 1.82hr to 15hr | 65,536 | 127| 
+| 7.28hr to 58hr | 262,144 | 162| 
+| 29hr to 233hr | 1,048,576 | 210| 
+| 233hr to 932hr | 4,194,304 | 280| 

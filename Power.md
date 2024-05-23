@@ -125,13 +125,15 @@ The main feature we want is for the timer to be able to turn off for about 5 min
 
 $r_{period} = 400 \times t_{period}/N_{range} [k\ohm/s]$ for $r_{common} = 100k$
 
-| R          | Ohms        | State        |            |
-| -----      | ------------| ------------ | ---------- |
-| Long       | 5.07        | Power Up     | 570        |
-| Range      | 5.10        | Delay        | 140        | 
-| Period     | 5.10        | Period       | 86         | 
-| Common     | 100k        | Sleep        | 83         |
+| R          |          | State        |            |
+| -----      | ------------ | ------------ | ---------- |
+| Long*      | 1.02MΩ       | Power Up     |            |
+| Range      | 61.9kΩ       | Delay        |            | 
+| Period     | 117kΩ        | Period       | 102s to 14min | 
+| Common     | 100kΩ        | Sleep        |            |
+| NRange     | 1024
 
+* Can also be left open...
 
 ## Setting $R_period$
 

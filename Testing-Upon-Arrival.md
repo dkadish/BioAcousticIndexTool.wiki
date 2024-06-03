@@ -1,0 +1,23 @@
+# Testing Upon Arrival
+
+## No 3.3V, Low Power Chip Failure
+### Description
+The 3.3V line is not coming up on boot. It seems like the issue is that there are incorrect resistor values around the low power chip, causing it to start in shutdown mode.
+
+The resistors are placed as follows (R? - EXPECTED - ACTUAL)
+* R20 - 100k - 61.9k
+* R22 - 1.02M - 61.9k
+* R25 - 61.9k - 47.3k
+* R26 - 115k - 115k
+
+### Cause
+The issue arises from the BOM document. Many resistors are listed (in the Device column) as SMD-RES-100K-1%-1/10W(0603), when in fact, they have other values and I think I didn't catch the error in creating the final BOM.
+
+TODO: Double check this and all other resistor values.
+
+*BUT THIS IS NOT WHAT IT SAYS IN THE BOM. CHECK THIS WITH SEEED. AND DOUBLE CHECK THE OTHER ONES...*
+
+# 3.3V regulators
+These are behaving strangely and don't see to be turning things on and off, but I have to check with a multimeter.
+
+It seems like the pullup resistors on these are 1 ohm, not 100 kohm like they should be. Double check this in the BOM, but I think Seeed screwed up.

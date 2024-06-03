@@ -21,3 +21,7 @@ TODO: Double check this and all other resistor values.
 These are behaving strangely and don't see to be turning things on and off, but I have to check with a multimeter.
 
 It seems like the pullup resistors on these are 1 ohm, not 100 kohm like they should be. Double check this in the BOM, but I think Seeed screwed up.
+
+# Microphone connector
+
+I connected this in the wrong direction on one of the boards.

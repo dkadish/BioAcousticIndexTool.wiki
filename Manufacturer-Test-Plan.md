@@ -363,29 +363,6 @@ If either connection fails, the message will read "[SENSOR NAME]: FAIL".
 >> 
 >> So, the thing that is strange is the V_USB and V_BUS values (which should be the same as they are connected during J12 USB ON). Do you have any idea as to why they would be so low?
 
-# Testing Upon Arrival
-
-## No 3.3V, Low Power Chip Failure
-### Description
-The 3.3V line is not coming up on boot. It seems like the issue is that there are incorrect resistor values around the low power chip, causing it to start in shutdown mode.
-
-The resistors are placed as follows (R? - EXPECTED - ACTUAL)
-* R20 - 100k - 61.9k
-* R22 - 1.02M - 61.9k
-* R25 - 61.9k - 47.3k
-* R26 - 115k - 115k
-
-### Cause
-The issue arises from the BOM document. Many resistors are listed (in the Device column) as SMD-RES-100K-1%-1/10W(0603), when in fact, they have other values and I think I didn't catch the error in creating the final BOM.
-
-TODO: Double check this and all other resistor values.
-
-*BUT THIS IS NOT WHAT IT SAYS IN THE BOM. CHECK THIS WITH SEEED. AND DOUBLE CHECK THE OTHER ONES...*
-
-
-
-
-
 
 
 

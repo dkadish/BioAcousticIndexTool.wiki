@@ -22,6 +22,12 @@ These are behaving strangely and don't see to be turning things on and off, but 
 
 It seems like the pullup resistors on these are 1 ohm, not 100 kohm like they should be. Double check this in the BOM, but I think Seeed screwed up.
 
-# Microphone connector
+# I2S Microphone connector
 
 I connected this in the wrong direction on one of the boards.
+
+# Headphone Jack
+
+Headphone jack is not working. The SGTL5000 is working because I2C commands work and the board shows up as a USB source and is able to produce sound using the `sgtl5000_simpledrum_over_usb` sketch that is used as USB input sound. But nothing comes out over the headphone jack.
+
+*TODO*: Check the resistors and jack wiring.

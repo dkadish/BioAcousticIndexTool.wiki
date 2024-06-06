@@ -31,3 +31,7 @@ I connected this in the wrong direction on one of the boards.
 Headphone jack is not working. The SGTL5000 is working because I2C commands work and the board shows up as a USB source and is able to produce sound using the `sgtl5000_simpledrum_over_usb` sketch that is used as USB input sound. But nothing comes out over the headphone jack.
 
 *TODO*: Check the resistors and jack wiring.
+
+# RTC
+
+RTC seems to work perfectly using the https://github.com/MacroYau/RV-3028-C7-Arduino-Library library. Two examples in the testing folder `set_` and `print_datetime` seem to work even when unplugged from computer. Should be tested again in a day or two to make sure it's still good!

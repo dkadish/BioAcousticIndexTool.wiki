@@ -1,3 +1,5 @@
 [[Electronics]]
 
+[[Firmware]]
+
 [[Peripherals]]

@@ -43,3 +43,14 @@ System draws ~125 mA on basic operation mode. This includes:
 * No SD
 
 During that, when in full sun, the large (3.4W) solar panel was charging the battery with a current up to 450 mA (which means 575 mA when accounting for the system draw). The 6600 mAH battery went from about 65% to 90% in a few hours under that.
+
+## Mounting Hardware
+
+| Type  	| Detail 	| Quantity 	| Part         	| Comments 	|
+|-------	|--------	|----------	|--------------	|----------	|
+| Screw 	| M2 x 5 	| 2        	| Sensor Mount 	|          	|
+| Screw 	| M2 x ? 	| 2        	| Board to base	|          	|
+| Screw 	| M2 x ? 	| 4        	| Cover to base	|          	|
+| Heat Set Insert|        	| 6         	| Base   	|          	|
+| Heat Set Insert|        	| 2         	| Sensor Mount	|          	|
+|       	|        	|          	|              	|          	|

@@ -48,9 +48,9 @@ During that, when in full sun, the large (3.4W) solar panel was charging the bat
 
 | Type  	| Detail 	| Quantity 	| Part         	| Comments 	|
 |-------	|--------	|----------	|--------------	|----------	|
-| Screw 	| M2 x 5 	| 2        	| Sensor Mount 	|          	|
+| Screw 	| M2 x 6 	| 2        	| Sensor Mount 	|          	|
 | Screw 	| M2 x ? 	| 2        	| Board to base	|          	|
 | Screw 	| M2 x ? 	| 4        	| Cover to base	|          	|
-| Heat Set Insert|        	| 6         	| Base   	|          	|
-| Heat Set Insert|        	| 2         	| Sensor Mount	|          	|
+| Heat Set Insert| M2 x 5 x 3.5	| 6         	| Base   	|          	|
+| Heat Set Insert| M2 x 2.5 x 3.2	| 2         	| Sensor Mount	|          	|
 |       	|        	|          	|              	|          	|

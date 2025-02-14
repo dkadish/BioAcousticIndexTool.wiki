@@ -161,3 +161,7 @@ Installed peak PV power [Wp]: 10 \
 Battery capacity [Wh]: 3.7 V * 10.4 Ah -> 38.48 Wh \
 Discharge cutoff limit [%]: 20 \
 Consumption per day [Wh]:  0.584 W * 24 h -> 14.016
+Slope [deg]: 70
+
+## Results
+[PVGIS-5_OffgridPV_51.416_-0.929_undefined_10Wp_600Wh_20_14.016Wh_70deg_0deg.pdf](https://github.com/user-attachments/files/18792015/PVGIS-5_OffgridPV_51.416_-0.929_undefined_10Wp_600Wh_20_14.016Wh_70deg_0deg.pdf)

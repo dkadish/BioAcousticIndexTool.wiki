@@ -151,3 +151,13 @@ $r_{period} = 400 \times t_{period}/N_{range} [k\ohm/s]$ for $r_{common} = 100k$
 | 7.28hr to 58hr | 262,144 | 162| 
 | 29hr to 233hr | 1,048,576 | 210| 
 | 233hr to 932hr | 4,194,304 | 280| 
+
+# Solar Panel Requirements
+
+Calculated using https://re.jrc.ec.europa.eu/pvg_tools/en/tools.html at St. John's Copse in the TVSP outside Reading, UK.
+
+Solar radiation database: PVGIS-SARAH3
+Installed peak PV power [Wp]: 10
+Battery capacity [Wh]: 3.7 V * 10.4 Ah -> 38.48 Wh
+Discharge cutoff limit [%]: 20
+Consumption per day [Wh]: 

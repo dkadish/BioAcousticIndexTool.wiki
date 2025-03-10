@@ -10,12 +10,18 @@ The resistors are placed as follows (R? - EXPECTED - ACTUAL)
 * R25 - 61.9k - 47.3k
 * R26 - 115k - 115k
 
+![Photo on 2025-03-10 at 22 52](https://github.com/user-attachments/assets/8aa20df4-e0ae-4c32-b0e6-5e47f1c50b99)
+
 ### Cause
 The issue arises from the BOM document. Many resistors are listed (in the Device column) as SMD-RES-100K-1%-1/10W(0603), when in fact, they have other values and I think I didn't catch the error in creating the final BOM.
 
 TODO: Double check this and all other resistor values.
 
 *BUT THIS IS NOT WHAT IT SAYS IN THE BOM. CHECK THIS WITH SEEED. AND DOUBLE CHECK THE OTHER ONES...*
+
+### Fix
+
+
 
 # 3.3V regulators
 These are behaving strangely and don't see to be turning things on and off, but I have to check with a multimeter.

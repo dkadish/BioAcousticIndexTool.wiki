@@ -68,3 +68,4 @@ The instructions at https://wiki.seeedstudio.com/LoRa-E5_STM32WLE5JC_Module/#13-
   * `AT+CH=NUM,0-2`
   * `AT+MODE=LWOTAA`
   * `AT+JOIN`
+1. Upload BAIT firmware using PlatformIO Upload

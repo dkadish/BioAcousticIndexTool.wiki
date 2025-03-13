@@ -16,6 +16,9 @@
 * 0.05 Hex Screwdriver
 * Small Pliers
 
+### Notes
+The ESLOV and Qwiic cables are in the correct orientation in the v2.0.1 hardware and ***do not*** need to be re-wired/reverse connected.
+
 ## Antenna
 
 ## Power Connector
@@ -46,4 +49,14 @@
 ### Steps
 1. Remove support materials
 1. Insert threaded inserts
+1. 
+
+## LoRaWAN Connection
+
+### Steps
+The instructions at https://wiki.seeedstudio.com/LoRa-E5_STM32WLE5JC_Module/#lorawan-end-node are also helpful here.
+
+1. Go to the Things Network Console and select `Register end device` in the desired Application
+1. Fill in the device specifics manually 
+![Screenshot 2025-03-14 at 00 28 00](https://github.com/user-attachments/assets/00bf838c-d63f-43d8-a80c-1c80863905e3)
 1. 

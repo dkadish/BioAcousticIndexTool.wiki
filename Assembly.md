@@ -63,3 +63,8 @@ The instructions at https://wiki.seeedstudio.com/LoRa-E5_STM32WLE5JC_Module/#13-
 1. Enter the JoinEUI (AppEUI) and DevEUI (`AT+ID=AppEui` and `AT+ID=DevEui` via `TyCommander`
 1. Generate an AppKey and add that to the device using the command `AT+KEY=APPKEY,"[KEY HERE]"`
 1. Give the device a name
+1. Connect to the network using the following AT Commands
+  * `AT+DR=EU868`
+  * `AT+CH=NUM,0-2`
+  * `AT+MODE=LWOTAA`
+  * `AT+JOIN`

@@ -14,3 +14,14 @@
 
 # Enclosure Preparation
 * 0.05 Hex Screwdriver
+* Small Pliers
+
+## Antenna
+
+## Power Connector
+* Soldering Iron
+* Solder
+* Helping Hands
+* JST Connectors
+* Heat shrink tubing
+

@@ -26,5 +26,24 @@
 * Heat shrink tubing
 
 ## Bottom Case
+* Pliers (Support removal)
+* M2 Heat set insert soldering iron attachment
+* Heat set inserts
+  * 5x M2x5x3.2
+  * 1x M2x2x3.2
+
+### Steps
+1. Remove support materials
+1. Insert threaded inserts
+1. 
+
 ## Top Case
-* 
+* Pliers (Support removal) 
+* M2 Heat set insert soldering iron attachment
+* Heat set inserts
+  * 2x M2x2.5x3.2
+
+### Steps
+1. Remove support materials
+1. Insert threaded inserts
+1. 

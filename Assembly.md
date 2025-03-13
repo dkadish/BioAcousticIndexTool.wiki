@@ -54,9 +54,12 @@ The ESLOV and Qwiic cables are in the correct orientation in the v2.0.1 hardware
 ## LoRaWAN Connection
 
 ### Steps
-The instructions at https://wiki.seeedstudio.com/LoRa-E5_STM32WLE5JC_Module/#lorawan-end-node are also helpful here.
+The instructions at https://wiki.seeedstudio.com/LoRa-E5_STM32WLE5JC_Module/#13-connect-and-send-data-to-the-things-network and https://wiki.seeedstudio.com/LoRa-E5_STM32WLE5JC_Module/#lorawan-end-node are also helpful here.
 
 1. Go to the Things Network Console and select `Register end device` in the desired Application
 1. Fill in the device specifics manually 
 ![Screenshot 2025-03-14 at 00 28 00](https://github.com/user-attachments/assets/00bf838c-d63f-43d8-a80c-1c80863905e3)
-1. 
+1. Upload the example `SerialPassthrough` sketch to the device.
+1. Enter the JoinEUI (AppEUI) and DevEUI (`AT+ID=AppEui` and `AT+ID=DevEui` via `TyCommander`
+1. Generate an AppKey and add that to the device using the command `AT+KEY=APPKEY,"[KEY HERE]"`
+1. Give the device a name

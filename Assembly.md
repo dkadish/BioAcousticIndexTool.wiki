@@ -12,6 +12,17 @@
 1. Cut `JP5` just after `R22`
 1. Insert and solder the 100 kOhm resistor in the place where `R20` used to be between `R22` and `R25`.
 
+This makes the following config:
+* R20 (RCOM) = 100k
+* R22 (RLONG) = OPEN
+* R25 (RRange) = 47.3K
+* R26 (RPeriod) = 115K
+
+So, the chip:
+* Starts in RUN mode
+* NRANGE is 256
+* tperiod is 73.6s, so it should shutdown for just over 1 minute 
+
 # Enclosure Preparation
 * 0.05 Hex Screwdriver
 * Small Pliers

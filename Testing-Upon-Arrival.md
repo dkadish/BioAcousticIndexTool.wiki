@@ -21,7 +21,16 @@ TODO: Double check this and all other resistor values.
 
 ### Fix
 
+### Wait
 
+Oh, no. I made a mistake here. I was measuring resistances, but that gives the resistance of the network, not of the resistor itself.
+By the markings:
+
+(R? - Code - EXPECTED - ACTUAL)
+* R20 - 01D - 100k - 100k
+* R22 - 01D - 1.02M - 100k
+* R25 - 77C - 61.9k - 61.9k
+* R26 - ?? - 115k - 
 
 # 3.3V regulators
 These are behaving strangely and don't see to be turning things on and off, but I have to check with a multimeter.

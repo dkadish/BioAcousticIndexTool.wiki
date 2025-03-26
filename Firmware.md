@@ -1,3 +1,10 @@
+# Flashing New Firmware
+
+## Required Software
+* Teensyduino
+* TyCommander [optional]
+
+
 # DSP Enhancements
 
 Look into using Faust (https://faustide.grame.fr/) to really bump the features.

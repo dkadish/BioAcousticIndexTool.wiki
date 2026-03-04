@@ -71,6 +71,7 @@ The instructions at https://wiki.seeedstudio.com/LoRa-E5_STM32WLE5JC_Module/#13-
 1. Fill in the device specifics manually 
 ![Screenshot 2025-03-14 at 00 28 00](https://github.com/user-attachments/assets/00bf838c-d63f-43d8-a80c-1c80863905e3)
 1. Upload the example `SerialPassthrough` sketch to the device.
+    * **NOTE: This seems to only work at 9600 baud and using TyCommander**
 1. Enter the JoinEUI (AppEUI) and DevEUI (`AT+ID=AppEui` and `AT+ID=DevEui` via `TyCommander`
 1. Generate an AppKey and add that to the device using the command `AT+KEY=APPKEY,"[KEY HERE]"`
 1. Give the device a name
